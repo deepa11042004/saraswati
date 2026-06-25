@@ -1,0 +1,8 @@
+{
+    "AdminPanel": true,
+    "Website": true,
+    "Doctor": true,
+    "Patient": true,
+    "Api": true,
+    "Core": true
+}

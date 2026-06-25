@@ -1,0 +1,61 @@
+				 			<div class="row">
+
+
+				 				<!-- CITY CONTACT DATA -->
+				 				<div class="col-md-6">
+				 					<div class="contact-box mb-40">
+				 						
+				 						<!-- City -->
+										<h5 class="h5-sm steelblue-color">Sydney</h5>
+										<p>121 King Street, Melbourne,</p> 
+										<p>Victoria 3000 Australia</p>
+										<p>Phone: 1-(800)-569-7890</p>
+										<p>Email: <a href="mailto:yourdomain@mail.com" class="blue-color">hello@yourdomain.com</a></p>
+				 					</div>
+				 				</div>
+
+
+				 				<!-- CITY CONTACT DATA -->
+				 				<div class="col-md-6">
+				 					<div class="contact-box mb-40">
+				 						
+				 						<!-- City -->
+										<h5 class="h5-sm steelblue-color">Melbourne</h5>
+										<p>121 King Street, Melbourne,</p> 
+										<p>Victoria 3000 Australia</p>
+										<p>Phone: 1-(800)-569-7890</p>
+										<p>Email: <a href="mailto:yourdomain@mail.com" class="blue-color">hello@yourdomain.com</a></p>
+				 					</div>
+				 				</div>
+
+
+				 				<!-- CITY CONTACT DATA -->
+				 				<div class="col-md-6">
+				 					<div class="contact-box mb-40">
+				 						
+				 						<!-- City -->
+										<h5 class="h5-sm steelblue-color">Brisbane</h5>
+										<p>121 King Street, Melbourne,</p> 
+										<p>Victoria 3000 Australia</p>
+										<p>Phone: 1-(800)-569-7890</p>
+										<p>Email: <a href="mailto:yourdomain@mail.com" class="blue-color">hello@yourdomain.com</a></p>		
+				 					</div>
+				 				</div>
+
+
+				 				<!-- CITY CONTACT DATA -->
+				 				<div class="col-md-6">
+				 					<div class="contact-box mb-40">
+				 						
+				 						<!-- City -->
+										<h5 class="h5-sm steelblue-color">Adelaide</h5>
+										<p>121 King Street, Melbourne,</p> 
+										<p>Victoria 3000 Australia</p>
+										<p>Phone: 1-(800)-569-7890</p>
+										<p>Email: <a href="mailto:yourdomain@mail.com" class="blue-color">hello@yourdomain.com</a></p>						
+				 					</div>
+				 				</div>
+
+
+							</div>
+						</div>	<!-- END CONTACTS INFO -->

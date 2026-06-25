@@ -1,0 +1,1090 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Hospital Management System API",
+    "description": "RESTful API for Hospital Management System with departments, doctors, appointments, contact messages, and schedules",
+    "version": "1.0.0",
+    "contact": {
+      "name": "Hospital API Support",
+      "email": "support@hospital.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8000/api",
+      "description": "Local Development Server"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Health",
+      "description": "API health check endpoints"
+    },
+    {
+      "name": "Departments",
+      "description": "Department management endpoints"
+    },
+    {
+      "name": "Doctors",
+      "description": "Doctor management endpoints"
+    },
+    {
+      "name": "Appointments",
+      "description": "Appointment booking and management endpoints"
+    },
+    {
+      "name": "Contact Messages",
+      "description": "Contact form message endpoints"
+    },
+    {
+      "name": "Schedules",
+      "description": "Doctor schedule management endpoints"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": ["Health"],
+        "summary": "API health check",
+        "description": "Returns API status and current timestamp",
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean", "example": true },
+                    "message": { "type": "string", "example": "Hospital API is running" },
+                    "timestamp": { "type": "string", "format": "date-time" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/departments": {
+      "get": {
+        "tags": ["Departments"],
+        "summary": "List all departments",
+        "description": "Returns a list of all active departments with their doctors",
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean", "example": true },
+                    "data": {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/Department" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": ["Departments"],
+        "summary": "Create new department",
+        "description": "Creates a new department",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["name"],
+                "properties": {
+                  "name": { "type": "string", "example": "Cardiology Department" },
+                  "description": { "type": "string", "example": "Heart and cardiovascular care" },
+                  "icon": { "type": "string", "example": "flaticon-heart" },
+                  "is_active": { "type": "boolean", "default": true }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Department created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean", "example": true },
+                    "message": { "type": "string", "example": "Department created successfully" },
+                    "data": { "$ref": "#/components/schemas/Department" }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/departments/{id}": {
+      "get": {
+        "tags": ["Departments"],
+        "summary": "Get department details",
+        "description": "Returns details of a specific department including doctors and schedules",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" },
+            "description": "Department ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean", "example": true },
+                    "data": { "$ref": "#/components/schemas/DepartmentDetail" }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Department not found",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/NotFoundError" }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": ["Departments"],
+        "summary": "Update department",
+        "description": "Updates an existing department",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" },
+            "description": "Department ID"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": { "type": "string" },
+                  "description": { "type": "string" },
+                  "icon": { "type": "string" },
+                  "is_active": { "type": "boolean" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Department updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean", "example": true },
+                    "message": { "type": "string", "example": "Department updated successfully" },
+                    "data": { "$ref": "#/components/schemas/Department" }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Department not found",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/NotFoundError" }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": ["Departments"],
+        "summary": "Delete department",
+        "description": "Deletes a department",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" },
+            "description": "Department ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Department deleted successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean", "example": true },
+                    "message": { "type": "string", "example": "Department deleted successfully" }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Department not found"
+          }
+        }
+      }
+    },
+    "/doctors": {
+      "get": {
+        "tags": ["Doctors"],
+        "summary": "List all doctors",
+        "description": "Returns a list of doctors with optional filtering",
+        "parameters": [
+          {
+            "name": "department_id",
+            "in": "query",
+            "schema": { "type": "integer" },
+            "description": "Filter by department ID"
+          },
+          {
+            "name": "is_active",
+            "in": "query",
+            "schema": { "type": "boolean" },
+            "description": "Filter by active status"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean", "example": true },
+                    "data": {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/Doctor" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": ["Doctors"],
+        "summary": "Create new doctor",
+        "description": "Creates a new doctor profile",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["name", "specialization", "department_id", "email", "phone"],
+                "properties": {
+                  "name": { "type": "string", "example": "Dr. John Smith" },
+                  "title": { "type": "string", "example": "D.M." },
+                  "specialization": { "type": "string", "example": "Cardiologist" },
+                  "department_id": { "type": "integer", "example": 5 },
+                  "bio": { "type": "string" },
+                  "email": { "type": "string", "format": "email", "example": "john.smith@hospital.com" },
+                  "phone": { "type": "string", "example": "1-(800)-123-4567" },
+                  "photo": { "type": "string" },
+                  "work_days": { "type": "array", "items": { "type": "string" }, "example": ["Monday", "Tuesday", "Wednesday"] },
+                  "languages": { "type": "array", "items": { "type": "string" }, "example": ["English", "Spanish"] },
+                  "degrees": { "type": "array", "items": { "type": "string" }, "example": ["M.D. of Medicine"] },
+                  "is_active": { "type": "boolean", "default": true }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Doctor created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean", "example": true },
+                    "message": { "type": "string", "example": "Doctor created successfully" },
+                    "data": { "$ref": "#/components/schemas/DoctorDetail" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/doctors/{id}": {
+      "get": {
+        "tags": ["Doctors"],
+        "summary": "Get doctor details",
+        "description": "Returns details of a specific doctor including department, schedules, and appointments",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" },
+            "description": "Doctor ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean", "example": true },
+                    "data": { "$ref": "#/components/schemas/DoctorDetail" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": ["Doctors"],
+        "summary": "Update doctor",
+        "description": "Updates an existing doctor profile",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": { "type": "string" },
+                  "title": { "type": "string" },
+                  "specialization": { "type": "string" },
+                  "department_id": { "type": "integer" },
+                  "bio": { "type": "string" },
+                  "email": { "type": "string", "format": "email" },
+                  "phone": { "type": "string" },
+                  "photo": { "type": "string" },
+                  "work_days": { "type": "array", "items": { "type": "string" } },
+                  "languages": { "type": "array", "items": { "type": "string" } },
+                  "degrees": { "type": "array", "items": { "type": "string" } },
+                  "is_active": { "type": "boolean" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Doctor updated successfully"
+          }
+        }
+      },
+      "delete": {
+        "tags": ["Doctors"],
+        "summary": "Delete doctor",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Doctor deleted successfully"
+          }
+        }
+      }
+    },
+    "/appointments": {
+      "get": {
+        "tags": ["Appointments"],
+        "summary": "List all appointments",
+        "description": "Returns a list of appointments with optional filtering",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "schema": { "type": "string", "enum": ["pending", "confirmed", "cancelled", "completed"] },
+            "description": "Filter by appointment status"
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "schema": { "type": "string", "format": "date" },
+            "description": "Filter by date (YYYY-MM-DD)"
+          },
+          {
+            "name": "doctor_id",
+            "in": "query",
+            "schema": { "type": "integer" },
+            "description": "Filter by doctor ID"
+          },
+          {
+            "name": "department_id",
+            "in": "query",
+            "schema": { "type": "integer" },
+            "description": "Filter by department ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean", "example": true },
+                    "data": {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/AppointmentDetail" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": ["Appointments"],
+        "summary": "Create appointment",
+        "description": "Books a new appointment",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["patient_name", "patient_email", "patient_phone", "patient_type", "appointment_date"],
+                "properties": {
+                  "department_id": { "type": "integer", "example": 1 },
+                  "doctor_id": { "type": "integer", "example": 1 },
+                  "patient_name": { "type": "string", "example": "John Doe" },
+                  "patient_email": { "type": "string", "format": "email", "example": "john@example.com" },
+                  "patient_phone": { "type": "string", "example": "1234567890" },
+                  "patient_type": { "type": "string", "enum": ["New Patient", "Returning Patient", "Other"], "example": "New Patient" },
+                  "appointment_date": { "type": "string", "format": "date-time", "example": "2026-03-15 10:00:00" },
+                  "message": { "type": "string", "example": "I need a consultation" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Appointment created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean", "example": true },
+                    "message": { "type": "string", "example": "Appointment created successfully" },
+                    "data": { "$ref": "#/components/schemas/AppointmentDetail" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/appointments/{id}": {
+      "get": {
+        "tags": ["Appointments"],
+        "summary": "Get appointment details",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean", "example": true },
+                    "data": { "$ref": "#/components/schemas/AppointmentDetail" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": ["Appointments"],
+        "summary": "Update appointment",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "department_id": { "type": "integer" },
+                  "doctor_id": { "type": "integer" },
+                  "patient_name": { "type": "string" },
+                  "patient_email": { "type": "string", "format": "email" },
+                  "patient_phone": { "type": "string" },
+                  "patient_type": { "type": "string", "enum": ["New Patient", "Returning Patient", "Other"] },
+                  "appointment_date": { "type": "string", "format": "date-time" },
+                  "message": { "type": "string" },
+                  "status": { "type": "string", "enum": ["pending", "confirmed", "cancelled", "completed"] }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Appointment updated successfully"
+          }
+        }
+      },
+      "delete": {
+        "tags": ["Appointments"],
+        "summary": "Delete appointment",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Appointment deleted successfully"
+          }
+        }
+      }
+    },
+    "/contact-messages": {
+      "get": {
+        "tags": ["Contact Messages"],
+        "summary": "List all contact messages",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "schema": { "type": "string", "enum": ["unread", "read", "replied"] },
+            "description": "Filter by message status"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean", "example": true },
+                    "data": {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/ContactMessage" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": ["Contact Messages"],
+        "summary": "Create contact message",
+        "description": "Submit a new contact form message",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["name", "email", "phone", "subject", "message"],
+                "properties": {
+                  "name": { "type": "string", "example": "John Doe" },
+                  "email": { "type": "string", "format": "email", "example": "john@example.com" },
+                  "phone": { "type": "string", "example": "1234567890" },
+                  "patient_type": { "type": "string", "enum": ["New Patient", "Returning Patient", "Other"] },
+                  "subject": { "type": "string", "example": "Inquiry about services" },
+                  "message": { "type": "string", "example": "I would like to know more about your services" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Message sent successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean", "example": true },
+                    "message": { "type": "string", "example": "Message sent successfully" },
+                    "data": { "$ref": "#/components/schemas/ContactMessage" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/contact-messages/{id}": {
+      "get": {
+        "tags": ["Contact Messages"],
+        "summary": "Get contact message details",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      },
+      "put": {
+        "tags": ["Contact Messages"],
+        "summary": "Update message status",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "status": { "type": "string", "enum": ["unread", "read", "replied"] }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Message status updated successfully"
+          }
+        }
+      },
+      "delete": {
+        "tags": ["Contact Messages"],
+        "summary": "Delete contact message",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Message deleted successfully"
+          }
+        }
+      }
+    },
+    "/schedules": {
+      "get": {
+        "tags": ["Schedules"],
+        "summary": "List all schedules",
+        "description": "Returns doctor schedules with optional filtering",
+        "parameters": [
+          {
+            "name": "doctor_id",
+            "in": "query",
+            "schema": { "type": "integer" },
+            "description": "Filter by doctor ID"
+          },
+          {
+            "name": "department_id",
+            "in": "query",
+            "schema": { "type": "integer" },
+            "description": "Filter by department ID"
+          },
+          {
+            "name": "day_of_week",
+            "in": "query",
+            "schema": { "type": "string", "enum": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] },
+            "description": "Filter by day of week"
+          },
+          {
+            "name": "is_active",
+            "in": "query",
+            "schema": { "type": "boolean" },
+            "description": "Filter by active status"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean", "example": true },
+                    "data": {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/ScheduleDetail" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": ["Schedules"],
+        "summary": "Create schedule",
+        "description": "Creates a new doctor schedule",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["doctor_id", "day_of_week", "start_time", "end_time"],
+                "properties": {
+                  "doctor_id": { "type": "integer", "example": 1 },
+                  "department_id": { "type": "integer", "example": 1 },
+                  "day_of_week": { "type": "string", "enum": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "example": "Monday" },
+                  "start_time": { "type": "string", "format": "time", "example": "09:00" },
+                  "end_time": { "type": "string", "format": "time", "example": "11:00" },
+                  "service_name": { "type": "string", "example": "Primary Help Care" },
+                  "room_number": { "type": "string", "example": "Rm.13 Hall A" },
+                  "is_active": { "type": "boolean", "default": true }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Schedule created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean", "example": true },
+                    "message": { "type": "string", "example": "Schedule created successfully" },
+                    "data": { "$ref": "#/components/schemas/ScheduleDetail" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/schedules/{id}": {
+      "get": {
+        "tags": ["Schedules"],
+        "summary": "Get schedule details",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      },
+      "put": {
+        "tags": ["Schedules"],
+        "summary": "Update schedule",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "doctor_id": { "type": "integer" },
+                  "department_id": { "type": "integer" },
+                  "day_of_week": { "type": "string", "enum": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] },
+                  "start_time": { "type": "string", "format": "time" },
+                  "end_time": { "type": "string", "format": "time" },
+                  "service_name": { "type": "string" },
+                  "room_number": { "type": "string" },
+                  "is_active": { "type": "boolean" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Schedule updated successfully"
+          }
+        }
+      },
+      "delete": {
+        "tags": ["Schedules"],
+        "summary": "Delete schedule",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Schedule deleted successfully"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Department": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "example": 1 },
+          "name": { "type": "string", "example": "Pediatrics Department" },
+          "slug": { "type": "string", "example": "pediatrics-department" },
+          "description": { "type": "string" },
+          "icon": { "type": "string", "example": "flaticon-083-stethoscope" },
+          "is_active": { "type": "boolean", "example": true },
+          "created_at": { "type": "string", "format": "date-time" },
+          "updated_at": { "type": "string", "format": "date-time" }
+        }
+      },
+      "DepartmentDetail": {
+        "allOf": [
+          { "$ref": "#/components/schemas/Department" },
+          {
+            "type": "object",
+            "properties": {
+              "doctors": { "type": "array", "items": { "$ref": "#/components/schemas/Doctor" } },
+              "schedules": { "type": "array", "items": { "$ref": "#/components/schemas/Schedule" } }
+            }
+          }
+        ]
+      },
+      "Doctor": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "example": 1 },
+          "name": { "type": "string", "example": "Jonathan Barnes" },
+          "title": { "type": "string", "example": "D.M." },
+          "specialization": { "type": "string", "example": "Chief Medical Officer" },
+          "department_id": { "type": "integer", "example": 1 },
+          "bio": { "type": "string" },
+          "email": { "type": "string", "format": "email", "example": "jonathan.barnes@hospital.com" },
+          "phone": { "type": "string", "example": "1-(800)-569-7890" },
+          "photo": { "type": "string", "nullable": true },
+          "work_days": { "type": "array", "items": { "type": "string" }, "example": ["Monday", "Tuesday", "Wednesday"] },
+          "languages": { "type": "array", "items": { "type": "string" }, "example": ["English", "Spanish"] },
+          "degrees": { "type": "array", "items": { "type": "string" }, "example": ["M.D. of Medicine"] },
+          "is_active": { "type": "boolean", "example": true },
+          "created_at": { "type": "string", "format": "date-time" },
+          "updated_at": { "type": "string", "format": "date-time" }
+        }
+      },
+      "DoctorDetail": {
+        "allOf": [
+          { "$ref": "#/components/schemas/Doctor" },
+          {
+            "type": "object",
+            "properties": {
+              "department": { "$ref": "#/components/schemas/Department" },
+              "appointments": { "type": "array", "items": { "$ref": "#/components/schemas/Appointment" } },
+              "schedules": { "type": "array", "items": { "$ref": "#/components/schemas/Schedule" } }
+            }
+          }
+        ]
+      },
+      "Appointment": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "example": 1 },
+          "department_id": { "type": "integer", "nullable": true, "example": 1 },
+          "doctor_id": { "type": "integer", "nullable": true, "example": 1 },
+          "patient_name": { "type": "string", "example": "John Doe" },
+          "patient_email": { "type": "string", "format": "email", "example": "john@example.com" },
+          "patient_phone": { "type": "string", "example": "1234567890" },
+          "patient_type": { "type": "string", "enum": ["New Patient", "Returning Patient", "Other"], "example": "New Patient" },
+          "appointment_date": { "type": "string", "format": "date-time", "example": "2026-03-15T10:00:00Z" },
+          "message": { "type": "string", "nullable": true },
+          "status": { "type": "string", "enum": ["pending", "confirmed", "cancelled", "completed"], "example": "pending" },
+          "created_at": { "type": "string", "format": "date-time" },
+          "updated_at": { "type": "string", "format": "date-time" }
+        }
+      },
+      "AppointmentDetail": {
+        "allOf": [
+          { "$ref": "#/components/schemas/Appointment" },
+          {
+            "type": "object",
+            "properties": {
+              "department": { "$ref": "#/components/schemas/Department" },
+              "doctor": { "$ref": "#/components/schemas/Doctor" }
+            }
+          }
+        ]
+      },
+      "ContactMessage": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "example": 1 },
+          "name": { "type": "string", "example": "John Doe" },
+          "email": { "type": "string", "format": "email", "example": "john@example.com" },
+          "phone": { "type": "string", "example": "1234567890" },
+          "patient_type": { "type": "string", "enum": ["New Patient", "Returning Patient", "Other"], "nullable": true },
+          "subject": { "type": "string", "example": "Inquiry" },
+          "message": { "type": "string" },
+          "status": { "type": "string", "enum": ["unread", "read", "replied"], "example": "unread" },
+          "created_at": { "type": "string", "format": "date-time" },
+          "updated_at": { "type": "string", "format": "date-time" }
+        }
+      },
+      "Schedule": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "example": 1 },
+          "doctor_id": { "type": "integer", "example": 1 },
+          "department_id": { "type": "integer", "nullable": true, "example": 1 },
+          "day_of_week": { "type": "string", "enum": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "example": "Monday" },
+          "start_time": { "type": "string", "format": "time", "example": "09:00" },
+          "end_time": { "type": "string", "format": "time", "example": "11:00" },
+          "service_name": { "type": "string", "nullable": true, "example": "Primary Help Care" },
+          "room_number": { "type": "string", "nullable": true, "example": "Rm.13 Hall A" },
+          "is_active": { "type": "boolean", "example": true },
+          "created_at": { "type": "string", "format": "date-time" },
+          "updated_at": { "type": "string", "format": "date-time" }
+        }
+      },
+      "ScheduleDetail": {
+        "allOf": [
+          { "$ref": "#/components/schemas/Schedule" },
+          {
+            "type": "object",
+            "properties": {
+              "doctor": { "$ref": "#/components/schemas/Doctor" },
+              "department": { "$ref": "#/components/schemas/Department" }
+            }
+          }
+        ]
+      },
+      "ValidationError": {
+        "type": "object",
+        "properties": {
+          "message": { "type": "string", "example": "The given data was invalid." },
+          "errors": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        }
+      },
+      "NotFoundError": {
+        "type": "object",
+        "properties": {
+          "message": { "type": "string", "example": "Resource not found" }
+        }
+      }
+    }
+  }
+}
