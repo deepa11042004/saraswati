@@ -919,6 +919,65 @@
                 }
             }
         },
+        "/galleries": {
+            "get": {
+                "tags": [
+                    "Gallery"
+                ],
+                "summary": "List all active gallery images",
+                "operationId": "fa622fe2e6c7790608d6174ce2a55c1e",
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean"
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/galleries/{id}": {
+            "get": {
+                "tags": [
+                    "Gallery"
+                ],
+                "summary": "Get a single gallery image",
+                "operationId": "5b42497715a89393c2956542af39da06",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    },
+                    "404": {
+                        "description": "Not found"
+                    }
+                }
+            }
+        },
         "/lab-requests": {
             "get": {
                 "tags": [
@@ -1291,6 +1350,10 @@
         {
             "name": "Schedules",
             "description": "Doctor schedules"
+        },
+        {
+            "name": "Gallery",
+            "description": "Hospital gallery images"
         },
         {
             "name": "Contact",

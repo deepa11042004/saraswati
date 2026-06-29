@@ -1,6 +1,3 @@
-__MACOSX
-._*
-.DS_Store
 /.phpunit.cache
 /node_modules
 /public/build
@@ -24,3 +21,12 @@ yarn-error.log
 /.nova
 /.vscode
 /.zed
+
+# OS / archive / temp junk (not part of the codebase)
+.DS_Store
+__MACOSX/
+*.zip
+/hospital-backend
+temp.txt
+temp2.txt
+/temp*.txt

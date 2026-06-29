@@ -10,6 +10,7 @@ use Modules\Api\Http\Controllers\ContactController;
 use Modules\Api\Http\Controllers\LabRequestController;
 use Modules\Api\Http\Controllers\PharmacyRequestController;
 use Modules\Api\Http\Controllers\DoctorSlotController;
+use Modules\Api\Http\Controllers\GalleryController;
 use Modules\Api\Http\Controllers\AuthController;
 
 // Health check
@@ -34,6 +35,7 @@ Route::middleware('auth.api')->group(function () {
 // Public endpoints (no auth needed)
 Route::apiResource('departments', DepartmentController::class)->only(['index', 'show']);
 Route::apiResource('doctors', DoctorController::class)->only(['index', 'show']);
+Route::apiResource('galleries', GalleryController::class)->only(['index', 'show']);
 Route::get('doctors/{id}/availability', [DoctorController::class, 'getAvailability']);
 Route::get('doctors/{id}/slots', [DoctorController::class, 'getSlots']);
 Route::get('doctors/{id}/dates', [DoctorController::class, 'getDates']);

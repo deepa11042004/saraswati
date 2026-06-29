@@ -29,6 +29,7 @@ use OpenApi\Attributes as OA;
 #[OA\Tag(name: "Doctors", description: "Doctors listing")]
 #[OA\Tag(name: "Appointments", description: "Appointment booking")]
 #[OA\Tag(name: "Schedules", description: "Doctor schedules")]
+#[OA\Tag(name: "Gallery", description: "Hospital gallery images")]
 #[OA\Tag(name: "Contact", description: "Contact form")]
 #[OA\Tag(name: "System", description: "Health check")]
 class ApiBaseController extends Controller

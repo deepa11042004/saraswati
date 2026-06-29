@@ -42,6 +42,7 @@
                         <li><a href="{{ route('website.doctors') }}">Our Doctors</a></li>
                         <li><a href="{{ route('website.faq') }}">FAQs</a></li>
                         <li><a href="{{ route('website.contact') }}">Contact Us</a></li>
+                        <li><a href="{{ route('website.privacy') }}">Privacy Policy</a></li>
                     </ul>
                 </div>
             </div>

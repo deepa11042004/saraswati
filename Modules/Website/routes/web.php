@@ -13,6 +13,7 @@ Route::group(['middleware' => 'web'], function () {
     Route::get('/appointment', [WebsiteController::class, 'appointment'])->name('website.appointment');
     Route::post('/appointment', [WebsiteController::class, 'storeAppointment'])->name('website.appointment.store');
     Route::get('/faq', [WebsiteController::class, 'faq'])->name('website.faq');
+    Route::get('/privacy-policy', [WebsiteController::class, 'privacyPolicy'])->name('website.privacy');
     Route::get('/gallery', [WebsiteController::class, 'gallery'])->name('website.gallery');
     Route::get('/contact', [WebsiteController::class, 'contact'])->name('website.contact');
     Route::post('/contact', [WebsiteController::class, 'storeContact'])->name('website.contact.submit');

@@ -139,6 +139,11 @@ class WebsiteController extends Controller
         return view('website::faq');
     }
 
+    public function privacyPolicy()
+    {
+        return view('website::privacy-policy');
+    }
+
     public function gallery()
     {
         $images = \App\Models\Gallery::where('is_active', true)->orderBy('created_at', 'desc')->get();
