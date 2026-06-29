@@ -144,6 +144,11 @@ class WebsiteController extends Controller
         return view('website::privacy-policy');
     }
 
+    public function deleteAccount()
+    {
+        return view('website::delete-account');
+    }
+
     public function gallery()
     {
         $images = \App\Models\Gallery::where('is_active', true)->orderBy('created_at', 'desc')->get();
